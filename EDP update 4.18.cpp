@@ -28,7 +28,6 @@ static int decimals_for_U(double U)
     return decimals;
 }
 
-// C++98/03 ¼æÈİ£ºÓÃÆÕÍ¨º¯ÊıÌæ´ú lambda
 static string read_line()
 {
     string s;
@@ -38,9 +37,9 @@ static string read_line()
 
 int main()
 {
-    cout << "========== ÊµÑéÊı¾İ´¦Àí ==========" << endl;
+    cout << "========== å®éªŒæ•°æ®å¤„ç† ==========" << endl;
 
-    cout << "ÇëÊäÈëÒ»×é²âÁ¿Êı¾İ£¨ÓÃ¿Õ¸ñ·Ö¸ô£¬»Ø³µ½áÊø£©:" << endl;
+    cout << "è¯·è¾“å…¥ä¸€ç»„æµ‹é‡æ•°æ®ï¼ˆç”¨ç©ºæ ¼åˆ†éš”ï¼Œå›è½¦ç»“æŸï¼‰:" << endl;
     cout << "> ";
     string line = read_line();
 
@@ -51,18 +50,18 @@ int main()
 
     if (a.size() < 2)
     {
-        cout << "ÊäÈëÖÁÉÙĞèÒª 2 ¸öÊı¾İ¡£" << endl;
+        cout << "è¾“å…¥è‡³å°‘éœ€è¦ 2 ä¸ªæ•°æ®ã€‚" << endl;
         return 0;
     }
 
     int n = (int)a.size();
 
-    // Æ½¾ùÖµ
+    // å¹³å‡å€¼
     double sum = 0.0;
     for (int i = 0; i < n; i++) sum += a[i];
     double Abar = sum / n;
 
-    // AÀà²»È·¶¨¶È
+    // Aç±»ä¸ç¡®å®šåº¦
     double s2 = 0.0;
     for (int i = 0; i < n; i++)
     {
@@ -71,15 +70,15 @@ int main()
     }
     double SAbar = sqrt(s2 / (n * (n - 1.0)));
 
-    // ÊäÈëÒÇÆ÷Îó²î delta£ºÔÊĞí»Ø³µÄ¬ÈÏ 0.02
+    // è¾“å…¥ä»ªå™¨è¯¯å·® deltaï¼šå…è®¸å›è½¦é»˜è®¤ 0.02
     double delta = 0.02;
     while (true)
     {
-        cout << "\nÇëÊäÈëÒÇÆ÷Îó²î ¦¤£¨Ö±½Ó»Ø³µÄ¬ÈÏ 0.02£©:" << endl;
+        cout << "\nè¯·è¾“å…¥ä»ªå™¨è¯¯å·® Î”ï¼ˆç›´æ¥å›è½¦é»˜è®¤ 0.02ï¼‰:" << endl;
         cout << "> ";
         string dl = read_line();
 
-        if (dl.empty()) break; // Ê¹ÓÃÄ¬ÈÏÖµ
+        if (dl.empty()) break;
 
         stringstream dss(dl);
         double v;
@@ -88,16 +87,16 @@ int main()
             delta = v;
             break;
         }
-        cout << "ÊäÈëÎŞĞ§£º¦¤ ĞèÒªÊÇ·Ç¸ºÊı×Ö£¨ÀıÈç 0.02£©¡£" << endl;
+        cout << "è¾“å…¥æ— æ•ˆï¼šÎ” éœ€è¦æ˜¯éè´Ÿæ•°å­—ï¼ˆä¾‹å¦‚ 0.02ï¼‰ã€‚" << endl;
     }
 
-    // Ñ¡Ôñc£ºÔÊĞí»Ø³µÄ¬ÈÏ 1
+    // é€‰æ‹©cï¼šå…è®¸å›è½¦é»˜è®¤ 1
     int type = 1;
     while (true)
     {
-        cout << "\nÇëÑ¡Ôñ c µÄÈ¡Öµ£¨Ö±½Ó»Ø³µÄ¬ÈÏÑ¡ 1 ¾ùÔÈ·Ö²¼£©:" << endl;
-        cout << "  1) ¾ùÔÈ·Ö²¼£ºc = sqrt(3)£¨ÈçÃ×³ß/¿¨³ß£©" << endl;
-        cout << "  2) ÕıÌ¬·Ö²¼£ºc = 3      £¨ÈçÎïÀíÌìÆ½£©" << endl;
+        cout << "\nè¯·é€‰æ‹© c çš„å–å€¼ï¼ˆç›´æ¥å›è½¦é»˜è®¤é€‰ 1 å‡åŒ€åˆ†å¸ƒï¼‰:" << endl;
+        cout << "  1) å‡åŒ€åˆ†å¸ƒï¼šc = sqrt(3)ï¼ˆå¦‚ç±³å°º/å¡å°ºï¼‰" << endl;
+        cout << "  2) æ­£æ€åˆ†å¸ƒï¼šc = 3      ï¼ˆå¦‚ç‰©ç†å¤©å¹³ï¼‰" << endl;
         cout << "> ";
 
         string tl = read_line();
@@ -110,7 +109,7 @@ int main()
             type = v;
             break;
         }
-        cout << "ÊäÈëÎŞĞ§£ºÇëÊäÈë 1 »ò 2£¨»òÖ±½Ó»Ø³µÊ¹ÓÃÄ¬ÈÏ£©¡£" << endl;
+        cout << "è¾“å…¥æ— æ•ˆï¼šè¯·è¾“å…¥ 1 æˆ– 2ï¼ˆæˆ–ç›´æ¥å›è½¦ä½¿ç”¨é»˜è®¤ï¼‰ã€‚" << endl;
     }
 
     double c;
@@ -118,7 +117,7 @@ int main()
     else if (type == 2) c = 3.0;
     else
     {
-        cout << "ÊäÈëÎŞĞ§£¬Ä¬ÈÏ°´¾ùÔÈ·Ö²¼´¦Àí£ºc = sqrt(3)" << endl;
+        cout << "è¾“å…¥æ— æ•ˆï¼Œé»˜è®¤æŒ‰å‡åŒ€åˆ†å¸ƒå¤„ç†ï¼šc = sqrt(3)" << endl;
         c = sqrt(3.0);
     }
 
@@ -130,20 +129,20 @@ int main()
     double U_out = round_to_decimals(U, decU);
     double Abar_out = round_to_decimals(Abar, decU);
 
-    cout << "\n========== ¼ÆËã½á¹û ==========" << endl;
+    cout << "\n========== è®¡ç®—ç»“æœ ==========" << endl;
     cout << "n = " << n << endl;
 
     cout << fixed << setprecision(6);
-    cout << "Æ½¾ùÖµ X? = " << Abar << endl;
-    cout << "AÀà²»È·¶¨¶È =" << SAbar << endl;
-    cout << "BÀà²»È·¶¨¶È =" << uj << endl;
-    cout << "×Ü²»È·¶¨¶È U=" << U << endl;
+    cout << "å¹³å‡å€¼ X? = " << Abar << endl;
+    cout << "Aç±»ä¸ç¡®å®šåº¦ =" << SAbar << endl;
+    cout << "Bç±»ä¸ç¡®å®šåº¦ =" << uj << endl;
+    cout << "æ€»ä¸ç¡®å®šåº¦ U=" << U << endl;
 
     cout << fixed << setprecision(decU);
-    cout << "½á¹û±í´ï£ºA = " << Abar_out << " ¡À " << U_out << endl;
+    cout << "ç»“æœè¡¨è¾¾ï¼šA = " << Abar_out << " Â± " << U_out << endl;
 
     cout << fixed << setprecision(2);
-    cout << "Ïà¶Ô²»È·¶¨¶È E = " << E << "%" << endl;
+    cout << "ç›¸å¯¹ä¸ç¡®å®šåº¦ E = " << E << "%" << endl;
 
     cout << "P = 0.683" << endl;
     return 0;
